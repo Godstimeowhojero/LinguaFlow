@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": "mobile-app",
-    "slug": "mobile-app",
+    "name": "LinguaFlow",
+    "slug": "linguaflow",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "scheme": "mobileapp",
+    "scheme": "linguaflow",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.godstimeowhojero.mobileapp",
+      "bundleIdentifier": "com.godstimeowhojero.linguaflow",
       "buildNumber": "1.0.0",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.godstimeowhojero.mobileapp",
+      "package": "com.godstimeowhojero.linguaflow",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -27,13 +27,27 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
     },
     "extra": {
       "eas": {
         "projectId": "094547af-3761-46b2-b048-44c51ebe581f"
       }
     },
-    "owner": "godstime1"
+    "owner": "godstime1",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone so you can practice speaking and get pronunciation feedback."
+        }
+      ],
+      "expo-secure-store",
+      "expo-asset",
+      "expo-font",
+      "expo-status-bar"
+    ]
   }
 }

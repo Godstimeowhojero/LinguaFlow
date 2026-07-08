@@ -1,0 +1,42 @@
+diff --git a/node_modules/expo-file-system/build/Directory.d.ts b/node_modules/expo-file-system/build/Directory.d.ts
+index bac3071..68d52c7 100644
+--- a/node_modules/expo-file-system/build/Directory.d.ts
++++ b/node_modules/expo-file-system/build/Directory.d.ts
+@@ -1,5 +1,6 @@
+ import ExpoFileSystem from './ExpoFileSystem';
+ import { File } from './File';
++import type { NativeFileSystemDirectory } from './internal/NativeFileSystem.types';
+ import type { WatchEvent, WatchOptions, WatchSubscription } from './FileSystemWatcher.types';
+ /**
+  * Represents a directory on the filesystem.
+@@ -64,4 +65,8 @@ export declare class Directory extends ExpoFileSystem.FileSystemDirectory {
+      */
+     watch(callback: (event: WatchEvent<File | Directory>) => void, options?: WatchOptions): WatchSubscription;
+ }
++// Local patch (patch-package): the public `Directory` class `extends
++// ExpoFileSystem.FileSystemDirectory` (a value-property access), which tsc does
++// not surface instance members through. Merge the native member set back on.
++export interface Directory extends NativeFileSystemDirectory {}
+ //# sourceMappingURL=Directory.d.ts.map
+\ No newline at end of file
+diff --git a/node_modules/expo-file-system/build/File.d.ts b/node_modules/expo-file-system/build/File.d.ts
+index 358f9e9..377ce5f 100644
+--- a/node_modules/expo-file-system/build/File.d.ts
++++ b/node_modules/expo-file-system/build/File.d.ts
+@@ -1,5 +1,6 @@
+ import { Directory } from './Directory';
+ import ExpoFileSystem from './ExpoFileSystem';
++import type { NativeFileSystemFile } from './internal/NativeFileSystem.types';
+ import { type PickMultipleFilesOptions, type PickMultipleFilesResult, type PickSingleFileOptions, type PickSingleFileResult } from './File.types';
+ import { type WatchEvent, type WatchOptions, type WatchSubscription } from './FileSystemWatcher.types';
+ import { DownloadTask, UploadTask } from './NetworkTasks';
+@@ -191,4 +192,8 @@ export declare class File extends ExpoFileSystem.FileSystemFile implements Blob
+      */
+     watch(callback: (event: WatchEvent<File>) => void, options?: WatchOptions): WatchSubscription;
+ }
++// Local patch (patch-package): the public `File` class `extends
++// ExpoFileSystem.FileSystemFile` (a value-property access), which tsc does not
++// surface instance members through. Merge the native member set back on.
++export interface File extends NativeFileSystemFile {}
+ //# sourceMappingURL=File.d.ts.map
+\ No newline at end of file
